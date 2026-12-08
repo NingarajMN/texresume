@@ -1,0 +1,33 @@
+# Deploy hardened Slim TeX Live compiler to Google Cloud Run (runs inside gVisor sandbox)
+# Usage: gcloud builds submit --config compiler/cloudbuild.yaml compiler/
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "gcr.io/$PROJECT_ID/texresume-compiler:latest"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "gcr.io/$PROJECT_ID/texresume-compiler:latest"
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - "run"
+      - "deploy"
+      - "texresume-compiler"
+      - "--image=gcr.io/$PROJECT_ID/texresume-compiler:latest"
+      - "--region=us-central1"
+      - "--platform=managed"
+      - "--cpu=2"
+      - "--memory=2Gi"
+      - "--concurrency=8"
+      - "--max-instances=10"
+      - "--timeout=30"
+      - "--no-allow-unauthenticated"
+
+images:
+  - "gcr.io/$PROJECT_ID/texresume-compiler:latest"

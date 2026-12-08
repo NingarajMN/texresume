@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+web/node_modules/
+compiler/.venv/
+compiler/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Next.js
+web/.next/
+web/out/
+
+# Environment
+.env
+.env.local
+.env*.local
+web/.env.local
+compiler/.env
+
+# Heavy downloaded WASM assets (run `npm run setup:wasm` in web/)
+web/public/core/busytex/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

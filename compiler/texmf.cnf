@@ -1,0 +1,24 @@
+% Hardened TeX Live configuration for multi-tenant resume compilation
+% Defense-in-depth Layer 1: Disable shell execution & restrict file I/O
+
+% Strictly forbid \write18 shell escapes
+shell_escape = f
+shell_escape_commands =
+
+% Paranoid file I/O: only allow reading/writing inside the current job directory
+openin_any = p
+openout_any = p
+
+% Clean untruncated logs for deterministic error parsing
+max_print_line = 1000
+error_line = 254
+half_error_line = 238
+
+% Memory safety caps to curb TeX allocation bombs
+main_memory = 5000000
+extra_mem_top = 0
+extra_mem_bot = 0
+pool_size = 3250000
+max_strings = 500000
+save_size = 100000
+stack_size = 5000
