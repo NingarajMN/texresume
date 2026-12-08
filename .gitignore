@@ -6,9 +6,11 @@ compiler/__pycache__/
 **/__pycache__/
 *.pyc
 
-# Next.js
+# Next.js & Vercel
 web/.next/
 web/out/
+.vercel/
+web/.vercel/
 
 # Environment
 .env

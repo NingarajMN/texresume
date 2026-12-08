@@ -6,6 +6,9 @@
 
 A dual-mode **Form + CodeMirror 6 LaTeX Resume IDE** with instant live PDF preview, bi-directional SyncTeX, 1-page overflow auto-fit, raw ATS text inspection, and a hardened Cloud Run TeX Live compiler.
 
+[![Live App](https://img.shields.io/badge/Live_App-texresume.vercel.app-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://texresume.vercel.app)
+[![Open Studio](https://img.shields.io/badge/Launch-Studio_IDE-22C55E?style=for-the-badge)](https://texresume.vercel.app/studio)
+
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -15,7 +18,7 @@ A dual-mode **Form + CodeMirror 6 LaTeX Resume IDE** with instant live PDF previ
 ![Security](https://img.shields.io/badge/npm_audit-0_vulnerabilities-22C55E?style=flat-square)
 ![License](https://img.shields.io/badge/Stack-100%25_Permissive-7C3AED?style=flat-square)
 
-[Features](#-features) · [Templates](#-ats-verified-templates) · [Architecture](#-architecture) · [Security](#-security-hardening) · [Quickstart](#-local-quickstart) · [Deploy](#-production-deployment)
+[Live Demo](https://texresume.vercel.app) · [Studio IDE](https://texresume.vercel.app/studio) · [Templates](https://texresume.vercel.app/templates) · [Features](#-features) · [Architecture](#-architecture) · [Security](#-security-hardening) · [Quickstart](#-local-quickstart) · [Deploy](#-production-deployment)
 
 </div>
 
