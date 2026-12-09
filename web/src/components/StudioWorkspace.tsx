@@ -32,6 +32,7 @@ import {
   type EngineAvailability,
   type EnginePreference,
 } from "@/lib/compiler";
+import { parseResumeBlocks } from "@/lib/instant-preview";
 import { forwardSearch } from "@/lib/log-synctex";
 import { DEFAULT_LAYOUT, SAMPLE_SWE_RESUME } from "@/lib/sample-resumes";
 import { generateLatexFromData, getTemplateById, TEMPLATES } from "@/lib/templates";
@@ -284,13 +285,34 @@ export default function StudioWorkspace({ initialTemplate }: { initialTemplate?:
     showToast("Saved version snapshot.");
   };
 
+  const getExportBaseName = useCallback(() => {
+    let candidateName = "";
+    if (codeDiverged) {
+      const nameBlock = parseResumeBlocks(texSource).find((b) => b.kind === "name");
+      if (nameBlock && nameBlock.kind === "name") {
+        candidateName = nameBlock.text.trim();
+      }
+    }
+    if (!candidateName) {
+      candidateName = data.contact.fullName.trim() || title.trim();
+    }
+    const clean = candidateName
+      .replace(/[^a-zA-Z0-9\s]+/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .join("_");
+    if (!clean) return "Resume";
+    return /resume$/i.test(clean) ? clean : `${clean}_Resume`;
+  }, [codeDiverged, texSource, data.contact.fullName, title]);
+
   const downloadPdf = () => {
     if (!result?.pdfBytes) return;
     const blob = new Blob([new Uint8Array(result.pdfBytes)], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "resume"}.pdf`;
+    a.download = `${getExportBaseName()}.pdf`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -300,7 +322,7 @@ export default function StudioWorkspace({ initialTemplate }: { initialTemplate?:
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "resume"}.tex`;
+    a.download = `${getExportBaseName()}.tex`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -423,7 +445,7 @@ export default function StudioWorkspace({ initialTemplate }: { initialTemplate?:
             type="button"
             onClick={downloadTex}
             className="inline-flex items-center gap-1 rounded-md border border-ink-600 bg-ink-800 px-2.5 py-1.5 text-xs text-slate-200 hover:bg-ink-700"
-            title="Download standard .tex source"
+            title={`Download ${getExportBaseName()}.tex`}
           >
             <FileCode2 className="h-3.5 w-3.5 text-slate-400" />
             .tex
@@ -434,6 +456,7 @@ export default function StudioWorkspace({ initialTemplate }: { initialTemplate?:
             onClick={downloadPdf}
             disabled={!result?.pdfBytes}
             className="inline-flex items-center gap-1.5 rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-500 disabled:opacity-50"
+            title={`Download ${getExportBaseName()}.pdf`}
           >
             <Download className="h-3.5 w-3.5" />
             PDF
