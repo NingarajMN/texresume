@@ -18,7 +18,7 @@ A dual-mode **Form + CodeMirror 6 LaTeX Resume IDE** with instant live PDF previ
 ![Security](https://img.shields.io/badge/npm_audit-0_vulnerabilities-22C55E?style=flat-square)
 ![License](https://img.shields.io/badge/Stack-100%25_Permissive-7C3AED?style=flat-square)
 
-[Live Demo](https://texresume.vercel.app) · [Studio IDE](https://texresume.vercel.app/studio) · [Templates](https://texresume.vercel.app/templates) · [Features](#-features) · [Architecture](#-architecture) · [Security](#-security-hardening) · [Quickstart](#-local-quickstart) · [Deploy](#-production-deployment)
+[Live Demo](https://texresume.vercel.app) · [Studio IDE](https://texresume.vercel.app/studio) · [Templates](https://texresume.vercel.app/templates) · [Architecture Doc](docs/ARCHITECTURE.md) · [Features](#-features) · [Security](#-security-hardening) · [Quickstart](#-local-quickstart) · [Deploy](#-production-deployment)
 
 </div>
 
