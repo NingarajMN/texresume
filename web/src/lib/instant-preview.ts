@@ -253,7 +253,22 @@ export function parseResumeBlocks(tex: string): Block[] {
 
       if (cmd === "vspace") {
         const g = readGroup(body, i + m![0].length);
-        i = g ? g.end : i + m![0].length;
+        if (g) {
+          const ptMatch = g.content.trim().match(/^(-?[\d.]+)\s*(pt|in|em|baselineskip)?$/i);
+          if (ptMatch) {
+            const val = parseFloat(ptMatch[1]);
+            const unit = (ptMatch[2] || "pt").toLowerCase();
+            const pts =
+              unit === "in" ? val * 72 : unit === "em" ? val * 10 : unit === "baselineskip" ? val * 12 : val;
+            if (pts > 0 && pts <= 48) {
+              flushText();
+              blocks.push({ kind: "space", pts, line });
+            }
+          }
+          i = g.end;
+        } else {
+          i += m![0].length;
+        }
         continue;
       }
 
@@ -415,24 +430,25 @@ export async function renderInstantPreview(
       }
       case "section": {
         const size = base * 1.12;
-        y += 6;
-        ensure(size * 1.6 + 20);
+        y += 14;
+        ensure(size * 1.8 + 24);
         record(b.line, margin, size);
         draw(b.text.toUpperCase(), margin, size, bold, accent);
-        y += size * 1.12;
+        y += size * 1.18;
         page.drawLine({
           start: { x: margin, y: PAGE_H - y },
           end: { x: PAGE_W - margin, y: PAGE_H - y },
-          thickness: 0.7,
+          thickness: 0.75,
           color: accent,
         });
-        y += 4;
+        y += 8;
         textOut.push(b.text.toUpperCase());
         break;
       }
       case "subheading": {
         const size = base;
-        ensure(size * lh * 2 + 2);
+        y += 3;
+        ensure(size * lh * 2 + 4);
         record(b.line, margin, size * 2);
         draw(b.a, margin, size, bold);
         const bw = safeWidth(bold, b.b, size);
@@ -442,20 +458,25 @@ export async function renderInstantPreview(
         draw(b.c, margin, s2, italic);
         const dw = safeWidth(italic, b.d, s2);
         draw(b.d, PAGE_W - margin - dw, s2, italic);
-        y += s2 * lh + 1;
+        y += s2 * lh + 3;
         textOut.push(`${b.a} ${b.b}`, `${b.c} ${b.d}`);
         break;
       }
       case "project": {
         const size = base;
-        ensure(size * lh + 2);
+        y += 3;
+        ensure(size * lh + 4);
         record(b.line, margin, size);
         const bw = safeWidth(italic, b.b, size * 0.9);
         const maxA = contentW - bw - 12;
         const aLines = wrap(b.a, bold, size, maxA);
-        draw(aLines[0], margin, size, bold);
-        draw(b.b, PAGE_W - margin - bw, size * 0.9, italic);
-        y += size * lh;
+        aLines.forEach((ln, idx) => {
+          ensure(size * lh);
+          draw(ln, margin, size, bold);
+          if (idx === 0) draw(b.b, PAGE_W - margin - bw, size * 0.9, italic);
+          y += size * lh;
+        });
+        y += 2;
         textOut.push(`${b.a} ${b.b}`);
         break;
       }
